@@ -194,19 +194,27 @@ class ProductManager {
             <div class="product-card" data-product-id="${product._id}">
                 <div class="product-image-container">
                     ${
+                      product.isFeatured
+                        ? `<span class="product-featured-pill">Featured</span>`
+                        : ""
+                    }
+                    ${
                       firstImage
                         ? `<img src="${firstImage}" alt="${productName}" class="product-image" 
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
                              loading="lazy">
                          <div class="product-image-placeholder" style="display: none;">
-                             <i class="fas fa-image"></i>
+                             <i class="fas fa-flask"></i>
+                             <span>VAATCO</span>
                          </div>`
                         : `<div class="product-image-placeholder">
-                             <i class="fas fa-image"></i>
+                             <i class="fas fa-flask"></i>
+                             <span>VAATCO</span>
                          </div>`
                     }
                 </div>
                 <div class="product-content">
+                    <span class="product-category-pill">Aquaculture &amp; Vet</span>
                     <h3 class="product-name" title="${productName}">${productName}</h3>
                     ${
                       shortDescription
