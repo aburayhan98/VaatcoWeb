@@ -5,10 +5,13 @@
 
 // API Configuration
 const DealersAPI = {
+  /* [DATABASE/API DISABLED - STATIC MODE]
   baseUrl: "https://vaatcobd-1e79cdd06ca7.herokuapp.com/api",
+  */
 
-  // Fetch dealers from API with optional search and pagination
+  // Fetch dealers (static mode)
   async getDealers(params = {}) {
+    /* [DATABASE/API DISABLED - STATIC MODE]
     try {
       const searchParams = new URLSearchParams();
 
@@ -47,6 +50,12 @@ const DealersAPI = {
       console.error("Error fetching dealers:", error);
       throw error;
     }
+    */
+    return {
+      dealers: window.VAATCO_STATIC_DATA?.dealers || [],
+      meta: {},
+      message: "Loaded static dealers",
+    };
   },
 };
 

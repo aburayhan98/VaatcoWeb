@@ -4,7 +4,9 @@
 
 class BlogManager {
   constructor() {
+    /* [DATABASE/API DISABLED - STATIC MODE]
     this.apiUrl = "https://vaatcobd-1e79cdd06ca7.herokuapp.com/api/public/blogs";
+    */
     this.currentPage = 1;
     this.searchQuery = "";
     this.sortBy = "publishDate";
@@ -102,6 +104,7 @@ class BlogManager {
     this.showLoading();
 
     try {
+      /* [DATABASE/API DISABLED - STATIC MODE]
       const params = new URLSearchParams({
         page: this.currentPage,
         limit: 12,
@@ -144,6 +147,87 @@ class BlogManager {
       } else {
         throw new Error(data.message || "Failed to load blogs");
       }
+      */
+
+      const allBlogs = window.VAATCO_STATIC_DATA?.blogs || [];
+
+      // Collect all unique tags across all static blogs so filters stay visible
+      const tagSet = new Set();
+      allBlogs.forEach((blog) => {
+        if (blog.tags && Array.isArray(blog.tags)) {
+          blog.tags.forEach((tag) => tagSet.add(tag));
+        }
+      });
+      this.allTags = Array.from(tagSet).sort();
+
+      // Filter client-side
+      let filtered = [...allBlogs];
+      if (this.searchQuery) {
+        const q = this.searchQuery.toLowerCase().trim();
+        filtered = filtered.filter((b) => {
+          const title = (b.title || "").toLowerCase();
+          const excerpt = (b.excerpt || "").toLowerCase();
+          const content = (b.content || "").toLowerCase();
+          const tags = (b.tags || []).join(" ").toLowerCase();
+          return (
+            title.includes(q) ||
+            excerpt.includes(q) ||
+            content.includes(q) ||
+            tags.includes(q)
+          );
+        });
+      }
+
+      if (this.featuredFilter === "true") {
+        filtered = filtered.filter((b) => b.isFeatured);
+      } else if (this.featuredFilter === "false") {
+        filtered = filtered.filter((b) => !b.isFeatured);
+      }
+
+      if (this.selectedTags.length > 0) {
+        filtered = filtered.filter(
+          (b) =>
+            Array.isArray(b.tags) &&
+            this.selectedTags.some((tag) => b.tags.includes(tag))
+        );
+      }
+
+      // Sort client-side
+      const dir = this.sortOrder === "asc" ? 1 : -1;
+      filtered.sort((a, b) => {
+        if (this.sortBy === "title") {
+          return (a.title || "").localeCompare(b.title || "") * dir;
+        }
+        if (this.sortBy === "views") {
+          return ((a.views || 0) - (b.views || 0)) * dir;
+        }
+        return (
+          (new Date(a.publishDate).getTime() -
+            new Date(b.publishDate).getTime()) *
+          dir
+        );
+      });
+
+      // Paginate client-side
+      const limit = 12;
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+      this.currentPage = Math.min(this.currentPage, totalPages);
+      const start = (this.currentPage - 1) * limit;
+      this.blogs = filtered.slice(start, start + limit);
+      this.pagination = {
+        currentPage: this.currentPage,
+        totalPages,
+        totalItems,
+        hasNext: this.currentPage < totalPages,
+        hasPrev: this.currentPage > 1,
+      };
+
+      this.renderBlogs();
+      this.renderTags();
+      this.updatePagination();
+      this.updateResultsInfo();
+      this.updateSectionTitle();
     } catch (error) {
       console.error("Error loading blogs:", error);
       this.showError("Failed to load blogs. Please try again later.");

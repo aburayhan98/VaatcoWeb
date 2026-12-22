@@ -6,7 +6,9 @@
 // Product API and Management
 class ProductManager {
   constructor() {
+    /* [DATABASE/API DISABLED - STATIC MODE]
     this.apiUrl = "https://vaatcobd-1e79cdd06ca7.herokuapp.com/api/public/products";
+    */
     this.currentPage = 1;
     this.searchQuery = "";
     this.loading = false;
@@ -69,6 +71,7 @@ class ProductManager {
     this.showLoading();
 
     try {
+      /* [DATABASE/API DISABLED - STATIC MODE]
       const params = new URLSearchParams({
         page: this.currentPage,
         limit: 12,
@@ -95,6 +98,40 @@ class ProductManager {
       } else {
         throw new Error(data.message || "Failed to load products");
       }
+      */
+
+      const allProducts = window.VAATCO_STATIC_DATA?.products || [];
+      const query = this.searchQuery.toLowerCase().trim();
+      const filtered = query
+        ? allProducts.filter((p) => {
+            const name = (p.name || "").toLowerCase();
+            const shortDesc = (p.shortDescription || "").toLowerCase();
+            const desc = (p.description || "").toLowerCase();
+            return (
+              name.includes(query) ||
+              shortDesc.includes(query) ||
+              desc.includes(query)
+            );
+          })
+        : allProducts;
+
+      const limit = 12;
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+      this.currentPage = Math.min(this.currentPage, totalPages);
+      const start = (this.currentPage - 1) * limit;
+      this.products = filtered.slice(start, start + limit);
+      this.pagination = {
+        currentPage: this.currentPage,
+        totalPages,
+        totalItems,
+        hasNext: this.currentPage < totalPages,
+        hasPrev: this.currentPage > 1,
+      };
+
+      this.renderProducts();
+      this.updatePagination();
+      this.updateResultsInfo();
     } catch (error) {
       console.error("Error loading products:", error);
       this.showError("Failed to load products. Please try again later.");

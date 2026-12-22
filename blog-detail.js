@@ -4,7 +4,9 @@
 
 class BlogDetailManager {
   constructor() {
+    /* [DATABASE/API DISABLED - STATIC MODE]
     this.apiUrl = "https://vaatcobd-1e79cdd06ca7.herokuapp.com/api/public/blogs";
+    */
     this.blogSlug = this.getSlugFromUrl();
     this.currentBlog = null;
     this.relatedBlogs = [];
@@ -58,6 +60,7 @@ class BlogDetailManager {
     try {
       this.showLoading();
 
+      /* [DATABASE/API DISABLED - STATIC MODE]
       // Get blog detail by slug
       const response = await fetch(`${this.apiUrl}/${this.blogSlug}`);
 
@@ -79,6 +82,20 @@ class BlogDetailManager {
       } else {
         throw new Error(data.message || "Failed to load blog");
       }
+      */
+
+      const allBlogs = window.VAATCO_STATIC_DATA?.blogs || [];
+      const blog = allBlogs.find((b) => b.slug === this.blogSlug);
+
+      if (!blog) {
+        throw new Error("Blog not found");
+      }
+
+      this.currentBlog = blog;
+      this.renderBlogDetail();
+      this.setupShareButtons();
+      this.updatePageMeta();
+      await this.loadRelatedBlogs();
     } catch (error) {
       console.error("Error loading blog:", error);
       this.showError(error.message);
@@ -332,6 +349,7 @@ class BlogDetailManager {
 
   async loadRelatedBlogs() {
     try {
+      /* [DATABASE/API DISABLED - STATIC MODE]
       // Get related blogs (same tags or recent blogs)
       const params = new URLSearchParams({
         limit: 3,
@@ -356,6 +374,26 @@ class BlogDetailManager {
           this.renderRelatedBlogs();
         }
       }
+      */
+
+      const allBlogs = window.VAATCO_STATIC_DATA?.blogs || [];
+      const currentTags = Array.isArray(this.currentBlog.tags)
+        ? this.currentBlog.tags
+        : [];
+      this.relatedBlogs = allBlogs
+        .filter((blog) => blog._id !== this.currentBlog._id)
+        .sort((a, b) => {
+          const aShared = (a.tags || []).filter((t) =>
+            currentTags.includes(t)
+          ).length;
+          const bShared = (b.tags || []).filter((t) =>
+            currentTags.includes(t)
+          ).length;
+          if (bShared !== aShared) return bShared - aShared;
+          return new Date(b.publishDate) - new Date(a.publishDate);
+        })
+        .slice(0, 3);
+      this.renderRelatedBlogs();
     } catch (error) {
       console.error("Error loading related blogs:", error);
       // Don't show error for related blogs, just hide the section

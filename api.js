@@ -5,10 +5,13 @@
  */
 
 const VaatcoAPI = {
+  /* [DATABASE/API DISABLED - STATIC MODE]
   baseUrl: "https://vaatcobd-1e79cdd06ca7.herokuapp.com/api",
+  */
 
-  // Fetch gallery images from API
+  // Fetch gallery images (static mode)
   async getGalleryImages() {
+    /* [DATABASE/API DISABLED - STATIC MODE]
     try {
       const response = await fetch(`${this.baseUrl}/public/images`);
       if (!response.ok) {
@@ -24,6 +27,15 @@ const VaatcoAPI = {
       console.error("Error fetching gallery images:", error);
       return [];
     }
+    */
+    return (
+      window.VAATCO_STATIC_DATA?.gallery || [
+        "sticker/sticker1.jpeg",
+        "sticker/sticker2.jpeg",
+        "sticker/sticker3.jpeg",
+        "sticker/sticker4.jpeg",
+      ]
+    );
   },
 };
 
@@ -241,9 +253,12 @@ window.addEventListener("online", function () {
 // setInterval(refreshGallery, 5 * 60 * 1000);
 
 const FeaturedBlogsAPI = {
+  /* [DATABASE/API DISABLED - STATIC MODE]
   baseUrl: "https://vaatcobd-1e79cdd06ca7.herokuapp.com/api/public/blogs",
+  */
 
   async getFeaturedBlogs() {
+    /* [DATABASE/API DISABLED - STATIC MODE]
     try {
       const params = new URLSearchParams({
         featured: "true",
@@ -269,6 +284,12 @@ const FeaturedBlogsAPI = {
       console.error("Error fetching featured blogs:", error);
       throw error;
     }
+    */
+    const blogs = window.VAATCO_STATIC_DATA?.blogs || [];
+    return blogs
+      .filter((b) => b.isFeatured)
+      .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate))
+      .slice(0, 9);
   },
 };
 
