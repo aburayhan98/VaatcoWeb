@@ -62,14 +62,6 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="vaatco_logo.jpeg" />
-    <!-- Google Fonts (Bilingual EN + BN) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
 
     <!-- Bootstrap CSS -->
     <link
@@ -83,8 +75,528 @@
     />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css" />
-    <!-- VAATCO Direction 1 Design System -->
-    <link rel="stylesheet" href="design-system.css" />
+
+    <style>
+      .blog-detail-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: var(--bg-surface);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+      }
+
+      .blog-detail-header {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+      }
+
+      .blog-detail-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .blog-detail-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 2rem;
+        color: white;
+      }
+
+      .blog-featured-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #ffd700, #ffa500);
+        color: #333;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+      }
+
+      .blog-detail-content {
+        padding: 2.5rem;
+      }
+
+      .blog-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .blog-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      .blog-meta-item i {
+        color: var(--primary-color);
+        width: 18px;
+        text-align: center;
+      }
+
+      .blog-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+
+      .blog-excerpt {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        font-style: italic;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: rgba(0, 102, 204, 0.05);
+        border-left: 4px solid var(--primary-color);
+        border-radius: 0 8px 8px 0;
+      }
+
+      .blog-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--text-dark);
+        margin-bottom: 2rem;
+      }
+
+      .blog-content h1,
+      .blog-content h2,
+      .blog-content h3,
+      .blog-content h4,
+      .blog-content h5,
+      .blog-content h6 {
+        color: var(--primary-color);
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .blog-content p {
+        margin-bottom: 1.5rem;
+        text-align: justify;
+      }
+
+      .blog-content ul,
+      .blog-content ol {
+        padding-left: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .blog-content li {
+        margin-bottom: 0.5rem;
+      }
+
+      .blog-content blockquote {
+        background: var(--bg-section-alt);
+        border-left: 4px solid var(--primary-color);
+        padding: 1rem 1.5rem;
+        margin: 2rem 0;
+        border-radius: 0 8px 8px 0;
+        font-style: italic;
+      }
+
+      .blog-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .blog-tag {
+        background: rgba(50, 205, 50, 0.1);
+        color: #32cd32;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 1px solid rgba(50, 205, 50, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .blog-tag:hover {
+        background: #32cd32;
+        color: white;
+        cursor: pointer;
+      }
+
+      .blog-author-section {
+        background: var(--bg-section-alt);
+        border-radius: 15px;
+        padding: 2rem;
+        margin-top: 3rem;
+        border: 1px solid var(--border-color);
+      }
+
+      /* Blog Images Gallery */
+      .blog-images-gallery {
+        margin: 3rem 0;
+        padding: 2rem 0;
+        border-top: 2px solid var(--border-color);
+      }
+
+      .blog-images-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .blog-image-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .blog-image-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .blog-image-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .blog-image-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .blog-image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .blog-image-item:hover .blog-image-overlay {
+        opacity: 1;
+      }
+
+      /* Full screen image modal */
+      .blog-image-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        backdrop-filter: blur(5px);
+      }
+
+      .blog-image-modal-content {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .blog-image-modal img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+
+      .blog-image-modal-close {
+        position: absolute;
+        top: -50px;
+        right: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .blog-image-modal-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      .author-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), #32cd32);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .author-details h4 {
+        color: var(--text-dark);
+        margin-bottom: 0.25rem;
+        font-size: 1.2rem;
+      }
+
+      .author-details p {
+        color: var(--text-light);
+        margin: 0;
+        font-size: 0.9rem;
+      }
+
+      .blog-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid var(--border-color);
+      }
+
+      .share-buttons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .share-btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: white;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+      }
+
+      .share-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        color: white;
+        text-decoration: none;
+      }
+
+      .share-facebook {
+        background: #1877f2;
+      }
+      .share-twitter {
+        background: #1da1f2;
+      }
+      .share-linkedin {
+        background: #0a66c2;
+      }
+      .share-whatsapp {
+        background: #25d366;
+      }
+
+      .back-to-blog {
+        background: linear-gradient(135deg, var(--primary-color), #32cd32);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .back-to-blog:hover {
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+      }
+
+      .related-posts {
+        margin-top: 4rem;
+        padding-top: 3rem;
+        border-top: 3px solid var(--border-color);
+      }
+
+      .related-post-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .related-post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary-color);
+      }
+
+      .related-post-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .related-post-excerpt {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 60vh;
+        flex-direction: column;
+      }
+
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 1rem;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-container {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-light);
+      }
+
+      .error-container i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: #dc3545;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .blog-detail-header {
+          height: 250px;
+        }
+
+        .blog-detail-overlay {
+          padding: 1.5rem;
+        }
+
+        .blog-detail-content {
+          padding: 1.5rem;
+        }
+
+        .blog-title {
+          font-size: 2rem;
+        }
+
+        .blog-excerpt {
+          font-size: 1.1rem;
+        }
+
+        .blog-content {
+          font-size: 1rem;
+        }
+
+        .blog-meta {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .blog-actions {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+
+        .author-info {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .container {
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+
+        .blog-detail-container {
+          border-radius: 15px;
+        }
+
+        .blog-detail-content {
+          padding: 1.25rem;
+        }
+
+        .blog-title {
+          font-size: 1.75rem;
+        }
+
+        .share-buttons {
+          justify-content: center;
+        }
+      }
+    </style>
   </head>
 
   <body class="blog-detail-page">
@@ -127,50 +639,17 @@
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
               <a class="external-nav-link" href="index.html">
-                <i class="fas fa-home me-1"></i>
-                <span data-i18n="nav.home">Home</span>
+                <i class="fas fa-home me-1"></i>Home
               </a>
             </li>
             <li class="nav-item">
-              <a class="external-nav-link" href="index.html#about">
-                <i class="fas fa-info-circle me-1"></i>
-                <span data-i18n="nav.about">About</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="external-nav-link" href="product-list.html">
-                <i class="fas fa-fish me-1"></i>
-                <span data-i18n="nav.products">Products</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="external-nav-link" href="index.html#services">
-                <i class="fas fa-cogs me-1"></i>
-                <span data-i18n="nav.services">Services</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="external-nav-link" href="index.html#management">
-                <i class="fas fa-users me-1"></i>
-                <span data-i18n="nav.team">Team</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="external-nav-link" href="dealers.html">
-                <i class="fas fa-store me-1"></i>
-                <span data-i18n="nav.dealers">Dealers</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="external-nav-link active" href="blog.html">
-                <i class="fas fa-blog me-1"></i>
-                <span data-i18n="nav.blog">Blog</span>
+              <a class="external-nav-link" href="blog.html">
+                <i class="fas fa-blog me-1"></i>Blog
               </a>
             </li>
             <li class="nav-item">
               <a class="external-nav-link" href="index.html#contact">
-                <i class="fas fa-envelope me-1"></i>
-                <span data-i18n="nav.contact">Contact</span>
+                <i class="fas fa-envelope me-1"></i>Contact
               </a>
             </li>
           </ul>
@@ -180,13 +659,6 @@
 
     <!-- Main Content -->
     <main class="container my-5">
-      <nav class="article-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <i class="fas fa-chevron-right fa-xs"></i>
-        <a href="blog.html">Blog</a>
-        <i class="fas fa-chevron-right fa-xs"></i>
-        <span>Article</span>
-      </nav>
       <!-- Loading State -->
       <div id="loadingContainer" class="loading-container">
         <div class="loading-spinner"></div>
@@ -330,64 +802,22 @@
     </div>
 
     <!-- Footer -->
-    <footer class="site-footer mt-5">
+    <footer class="bg-dark text-white py-4">
       <div class="container">
-        <div class="row g-4">
-          <div class="col-lg-5">
+        <div class="row">
+          <div class="col-lg-6">
             <img
               src="vaatco_logo.jpeg"
               alt="VAATCO Logo"
-              class="site-footer-logo"
+              height="40"
+              class="mb-3"
             />
-            <p class="mb-2" data-i18n="footer.tagline">
-              VAATCO Bangladesh Ltd - The Wave of The Future
-            </p>
-            <div class="site-footer-social">
-              <a
-                href="https://www.facebook.com/profile.php?id=61581060177728"
-                target="_blank"
-                rel="noopener"
-                aria-label="Facebook"
-              >
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a
-                href="https://wa.me/8801335114140"
-                target="_blank"
-                rel="noopener"
-                aria-label="WhatsApp"
-              >
-                <i class="fab fa-whatsapp"></i>
-              </a>
-              <a href="mailto:info@vaatcobd.com" aria-label="Email">
-                <i class="fas fa-envelope"></i>
-              </a>
-            </div>
+            <p>VAATCO Bangladesh Ltd - The Wave of The Future</p>
           </div>
-          <div class="col-6 col-lg-3">
-            <h6>Quick Links</h6>
-            <ul class="site-footer-links">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="product-list.html">Products</a></li>
-              <li><a href="dealers.html">Dealers</a></li>
-              <li><a href="blog.html">Blog</a></li>
-              <li><a href="index.html#contact">Contact</a></li>
-            </ul>
+          <div class="col-lg-6 text-lg-end">
+            <p>&copy; 2025 VAATCO Bangladesh Ltd. All rights reserved.</p>
+            <p>Made with ❤️ for sustainable aquaculture</p>
           </div>
-          <div class="col-6 col-lg-4">
-            <h6>Direct Contact</h6>
-            <p class="mb-1"><i class="fas fa-phone me-2"></i>01335-114140</p>
-            <p class="mb-1"><i class="fas fa-envelope me-2"></i>info@vaatcobd.com</p>
-            <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Dhaka &amp; Mymensingh, Bangladesh</p>
-          </div>
-        </div>
-        <div class="site-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-          <p class="mb-0" data-i18n="footer.copyright">
-            &copy; 2026 VAATCO Bangladesh Ltd. All rights reserved.
-          </p>
-          <p class="mb-0" data-i18n="footer.love">
-            Made with care for sustainable aquaculture
-          </p>
         </div>
       </div>
     </footer>

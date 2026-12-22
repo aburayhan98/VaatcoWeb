@@ -14,14 +14,6 @@
     <meta name="author" content="VAATCO Bangladesh Ltd" />
 
     <title>Our Product List - VAATCO Bangladesh Ltd</title>
-    <!-- Google Fonts (Bilingual EN + BN) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
 
     <!-- Bootstrap CSS -->
     <link
@@ -35,8 +27,306 @@
     />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css" />
-    <!-- VAATCO Direction 1 Design System -->
-    <link rel="stylesheet" href="design-system.css" />
+
+    <style>
+      /* Enhanced grid layout styles */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .product-card {
+        background: var(--white);
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+      }
+
+      .product-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(135deg, #910183, #32cd32);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+        transform-origin: left;
+      }
+
+      .product-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .product-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(145, 1, 131, 0.15);
+        border-color: rgba(145, 1, 131, 0.2);
+      }
+
+      .product-image-container {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+        border-radius: 20px 20px 0 0;
+        background: #f8f9fa;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.3s ease;
+      }
+
+      .product-card:hover .product-image {
+        transform: scale(1.1);
+      }
+
+      .product-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        color: #6c757d;
+        font-size: 3rem;
+      }
+
+      .product-content {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .product-name {
+        font-weight: 700;
+        color: var(--bold-text-color);
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-description {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex-grow: 1;
+      }
+
+      .product-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: auto;
+      }
+
+      .btn-view-details {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+        flex: 1;
+      }
+
+      .btn-view-details:hover {
+        background: linear-gradient(135deg, #2980b9 0%, #2471a3 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+        color: white;
+      }
+
+      /* Search and filter section */
+      .search-filters {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      .search-container .form-control {
+        border-radius: 12px;
+        border: 2px solid #e9ecef;
+        padding: 12px 16px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .search-container .form-control:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+      }
+
+      .search-container .input-group-text {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        border: none;
+        color: white;
+        border-radius: 12px 0 0 12px;
+      }
+
+      /* Loading and empty states */
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 200px;
+        flex-direction: column;
+      }
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 1rem;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-light);
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: #dee2e6;
+      }
+
+      /* Pagination */
+      .pagination-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 3rem;
+      }
+
+      .pagination .page-link {
+        border-radius: 8px;
+        margin: 0 2px;
+        border: 1px solid #dee2e6;
+        color: var(--primary-color);
+        padding: 0.5rem 0.75rem;
+      }
+
+      .pagination .page-item.active .page-link {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        border-color: #3498db;
+      }
+
+      .pagination .page-link:hover {
+        background: rgba(52, 152, 219, 0.1);
+        border-color: #3498db;
+      }
+
+      /* Results info */
+      .results-info {
+        background: #e3f2fd;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #2196f3;
+      }
+
+      /* Dark theme adjustments */
+      body.theme-dark .product-card {
+        background: var(--bg-surface);
+        border-color: var(--border-color);
+      }
+
+      body.theme-dark .product-name {
+        color: var(--bold-text-color);
+      }
+
+      body.theme-dark .product-description {
+        color: var(--text-light);
+      }
+
+      body.theme-dark .search-filters {
+        background: var(--bg-surface);
+      }
+
+      body.theme-dark .results-info {
+        background: rgba(33, 150, 243, 0.1);
+        color: var(--text-dark);
+      }
+
+      body.theme-dark .product-image-placeholder {
+        background: linear-gradient(135deg, #2a2f36, #1f242c);
+        color: #6c757d;
+      }
+
+      /* Mobile responsive */
+      @media (max-width: 768px) {
+        .product-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .product-image-container {
+          height: 200px;
+        }
+
+        .search-filters {
+          padding: 1.5rem;
+        }
+
+        .product-content {
+          padding: 1.25rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .product-grid {
+          gap: 1rem;
+        }
+
+        .product-image-container {
+          height: 180px;
+        }
+
+        .product-content {
+          padding: 1rem;
+        }
+
+        .search-filters {
+          padding: 1rem;
+        }
+      }
+    </style>
   </head>
 
   <body class="product-list-page">
@@ -90,7 +380,7 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="external-nav-link active" href="product-list.html">
+              <a class="external-nav-link" href="product-list.html">
                 <i class="fas fa-fish me-1"></i>
                 <span data-i18n="nav.products">Products</span>
               </a>
@@ -114,7 +404,7 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="external-nav-link" href="blog.html">
+              <a class="external-nav-link active" href="blog.html">
                 <i class="fas fa-blog me-1"></i>
                 <span data-i18n="nav.blog">Blog</span>
               </a>
@@ -135,16 +425,20 @@
       <div class="container">
         <div class="row justify-content-center text-center">
           <div class="col-lg-8">
-            <nav class="breadcrumb-custom mb-3" aria-label="Breadcrumb">
-              <a href="index.html">Home</a>
-              <i class="fas fa-chevron-right mx-2"></i>
-              <span>Products</span>
-            </nav>
             <h1>
-              <i class="fas fa-boxes me-2"></i>
+              <i class="fas fa-boxes me-3"></i>
               <span data-i18n="product.header.title">Our Product List</span>
             </h1>
-            <p class="lead mb-0">
+            <p
+              class="lead mb-0"
+              style="
+                font-size: 1.4rem;
+                font-weight: 500;
+                color: #ffffff;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+                line-height: 1.6;
+              "
+            >
               <span data-i18n="product.header.subtitle"
                 >Discover our premium quality pharmaceutical raw materials and
                 fine chemicals</span
@@ -281,64 +575,46 @@
     </a>
 
     <!-- Footer -->
-    <footer class="site-footer mt-5">
+    <footer class="footer bg-dark text-light py-4 mt-5">
       <div class="container">
-        <div class="row g-4">
-          <div class="col-lg-5">
-            <img
-              src="vaatco_logo.jpeg"
-              alt="VAATCO Logo"
-              class="site-footer-logo"
-            />
-            <p class="mb-2" data-i18n="footer.tagline">
-              VAATCO Bangladesh Ltd - The Wave of The Future
-            </p>
-            <div class="site-footer-social">
-              <a
-                href="https://www.facebook.com/profile.php?id=61581060177728"
-                target="_blank"
-                rel="noopener"
-                aria-label="Facebook"
-              >
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a
-                href="https://wa.me/8801335114140"
-                target="_blank"
-                rel="noopener"
-                aria-label="WhatsApp"
-              >
-                <i class="fab fa-whatsapp"></i>
-              </a>
-              <a href="mailto:info@vaatcobd.com" aria-label="Email">
-                <i class="fas fa-envelope"></i>
-              </a>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="d-flex align-items-center mb-3">
+              <img
+                src="vaatco_logo.jpeg"
+                alt="VAATCO Logo"
+                class="footer-logo me-3"
+              />
+              <div>
+                <h5 class="mb-1 text-white">VAATCO Bangladesh Ltd</h5>
+                <p class="mb-0 text-light-50">Your Trusted Chemical Partner</p>
+              </div>
             </div>
           </div>
-          <div class="col-6 col-lg-3">
-            <h6>Quick Links</h6>
-            <ul class="site-footer-links">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="product-list.html">Products</a></li>
-              <li><a href="dealers.html">Dealers</a></li>
-              <li><a href="blog.html">Blog</a></li>
-              <li><a href="index.html#contact">Contact</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-lg-4">
-            <h6>Direct Contact</h6>
-            <p class="mb-1"><i class="fas fa-phone me-2"></i>01335-114140</p>
-            <p class="mb-1"><i class="fas fa-envelope me-2"></i>info@vaatcobd.com</p>
-            <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Dhaka &amp; Mymensingh, Bangladesh</p>
+          <div class="col-md-6 text-md-end">
+            <div class="social-links mb-3">
+              <a href="#" class="text-light me-3"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-light me-3"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="text-light me-3"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-light"><i class="fas fa-envelope"></i></a>
+            </div>
           </div>
         </div>
-        <div class="site-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-          <p class="mb-0" data-i18n="footer.copyright">
-            &copy; 2026 VAATCO Bangladesh Ltd. All rights reserved.
-          </p>
-          <p class="mb-0" data-i18n="footer.love">
-            Made with care for sustainable aquaculture
-          </p>
+        <hr class="border-light-50" />
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="mb-0 text-light-75">
+              &copy; 2024 VAATCO Bangladesh Ltd. All rights reserved. |
+              <a href="product-list.html" class="text-light">Product List</a> |
+              <a href="index.html#contact" class="text-light">Contact Us</a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
@@ -355,8 +631,6 @@
 
     <!-- Translation JS -->
     <script src="translate.js"></script>
-    <!-- Standalone Theme Toggle -->
-    <script src="theme-toggle.js"></script>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -567,27 +841,19 @@
                     <div class="product-card" data-product-id="${product._id}">
                         <div class="product-image-container">
                             ${
-                              product.isFeatured
-                                ? `<span class="product-featured-pill">Featured</span>`
-                                : ""
-                            }
-                            ${
                               firstImage
                                 ? `<img src="${firstImage}" alt="${productName}" class="product-image" 
                                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
                                      loading="lazy">
                                  <div class="product-image-placeholder" style="display: none;">
-                                     <i class="fas fa-flask"></i>
-                                     <span>VAATCO</span>
+                                     <i class="fas fa-image"></i>
                                  </div>`
                                 : `<div class="product-image-placeholder">
-                                     <i class="fas fa-flask"></i>
-                                     <span>VAATCO</span>
+                                     <i class="fas fa-image"></i>
                                  </div>`
                             }
                         </div>
                         <div class="product-content">
-                            <span class="product-category-pill">Aquaculture &amp; Vet</span>
                             <h3 class="product-name" title="${productName}">${productName}</h3>
                             ${
                               shortDescription

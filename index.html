@@ -10,13 +10,6 @@
     <link rel="shortcut icon" type="image/jpeg" href="vaatco_logo.jpeg" />
     <link rel="apple-touch-icon" href="vaatco_logo.jpeg" />
 
-    <!-- Google Fonts (Bilingual EN + BN) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <!-- Bootstrap CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
@@ -27,10 +20,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <!-- Legacy Styles -->
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css" />
-    <!-- VAATCO Direction 1 Design System -->
-    <link rel="stylesheet" href="design-system.css" />
   </head>
   <body>
     <!-- Navigation -->
@@ -71,7 +62,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="external-nav-link active" href="index.html">
+              <a class="external-nav-link" href="index.html">
                 <i class="fas fa-home me-1"></i>
                 <span data-i18n="nav.home">Home</span>
               </a>
@@ -107,7 +98,7 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="external-nav-link" href="blog.html">
+              <a class="external-nav-link active" href="blog.html">
                 <i class="fas fa-blog me-1"></i>
                 <span data-i18n="nav.blog">Blog</span>
               </a>
@@ -167,10 +158,6 @@
                 <div class="container">
                   <div class="row align-items-center min-vh-100">
                     <div class="col-lg-8 col-md-10 col-sm-12">
-                      <div class="hero-eyebrow-pill">
-                        <i class="fas fa-wave-square"></i>
-                        <span>Aquaculture • Cattle • Poultry</span>
-                      </div>
                       <h1 class="hero-title" data-i18n="hero.title1">
                         VAATCO Bangladesh Ltd: The Wave of The Future
                       </h1>
@@ -207,9 +194,9 @@
                 <div class="container">
                   <div class="row align-items-center min-vh-100">
                     <div class="col-lg-8 col-md-10 col-sm-12">
-                      <h2 class="hero-title" data-i18n="hero.title2">
+                      <h1 class="hero-title" data-i18n="hero.title2">
                         Sustainable Aquaculture Solutions
-                      </h2>
+                      </h1>
                       <p class="hero-subtitle" data-i18n="hero.subtitle2">
                         Empowering farmers with high-quality probiotics,
                         essential supplements, and advanced water management
@@ -246,9 +233,9 @@
                 <div class="container">
                   <div class="row align-items-center min-vh-100">
                     <div class="col-lg-8 col-md-10 col-sm-12">
-                      <h2 class="hero-title" data-i18n="hero.title3">
+                      <h1 class="hero-title" data-i18n="hero.title3">
                         Excellence in Fish Health & Water Quality
-                      </h2>
+                      </h1>
                       <p class="hero-subtitle" data-i18n="hero.subtitle3">
                         Discover our comprehensive range of aquaculture products
                         designed to optimize fish health and maintain pristine
@@ -300,59 +287,12 @@
       </div>
     </section>
 
-    <!-- Credibility Proof Strip -->
-    <section class="credibility-strip" aria-label="Key highlights">
-      <div class="container">
-        <div class="row g-3 align-items-center">
-          <div class="col-6 col-lg-3 cred-col">
-            <div class="cred-item">
-              <div class="cred-icon"><i class="fas fa-map-marked-alt"></i></div>
-              <div>
-                <div class="cred-number">9+</div>
-                <div class="cred-label">Districts Covered</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3 cred-col">
-            <div class="cred-item">
-              <div class="cred-icon"><i class="fas fa-store"></i></div>
-              <div>
-                <div class="cred-number">21+</div>
-                <div class="cred-label">Authorized Dealers</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3 cred-col">
-            <div class="cred-item">
-              <div class="cred-icon"><i class="fas fa-leaf"></i></div>
-              <div>
-                <div class="cred-number">100%</div>
-                <div class="cred-label">Eco-Safe Formulas</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3 cred-col">
-            <div class="cred-item">
-              <div class="cred-icon"><i class="fas fa-headset"></i></div>
-              <div>
-                <div class="cred-number">Nationwide</div>
-                <div class="cred-label">Farmer Support</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- What We Offer Section -->
-    <section id="offer-section" class="py-5 bg-light">
+    <section class="py-5 bg-light">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="section-eyebrow"><i class="fas fa-sparkles"></i>Our Core Strengths</span>
-          <h2 class="mb-0" data-i18n="sections.offer">
-            What We Offer
-          </h2>
-        </div>
+        <h2 class="text-center mb-5" data-i18n="sections.offer">
+          What We Offer
+        </h2>
         <div class="row">
           <div class="col-md-3 col-sm-6 mb-4">
             <div class="offer-card text-center p-4">
@@ -628,7 +568,7 @@
     </section>
 
     <!-- Why Choose VAATCO Section -->
-    <section class="py-5 why-choose-section">
+    <section class="py-5 bg-light why-choose-section">
       <div class="container">
         <h2 class="text-center mb-5" data-i18n="why.title">
           Why Choose VAATCO? Our Commitment to Your Success
@@ -976,7 +916,7 @@
     </div>
 
     <!-- Blog Section -->
-    <section id="blog-home" class="py-5">
+    <section class="py-5">
       <div class="container">
         <h2 class="text-center mb-3" data-i18n="blog.title">
           Latest Insights: VAATCO Blog
@@ -1298,9 +1238,9 @@
                       >Office Address</strong
                     >
                     <p>
-                      <b>Head Office:</b>
+                      <b style="color: black !important">Head Office:</b>
                       Al-Mikat Kibria's Niketon, Dhaka, Bangladesh <br />
-                      <b>Regional Office:</b> 60
+                      <b style="color: black !important">Regional Office:</b> 60
                       Digarkanda, Beside City Corporation Ancholic Office-3,
                       Mymensingh-2200
                     </p>
@@ -1365,64 +1305,28 @@
     </section>
 
     <!-- Footer -->
-    <footer class="site-footer">
+    <footer class="bg-dark text-white py-4">
       <div class="container">
-        <div class="row g-4">
-          <div class="col-lg-5">
+        <div class="row">
+          <div class="col-lg-6">
             <img
               src="vaatco_logo.jpeg"
               alt="VAATCO Logo"
-              class="site-footer-logo"
+              height="40"
+              class="mb-3"
             />
-            <p class="mb-2" data-i18n="footer.tagline">
+            <p data-i18n="footer.tagline">
               VAATCO Bangladesh Ltd - The Wave of The Future
             </p>
-            <div class="site-footer-social">
-              <a
-                href="https://www.facebook.com/profile.php?id=61581060177728"
-                target="_blank"
-                rel="noopener"
-                aria-label="Facebook"
-              >
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a
-                href="https://wa.me/8801335114140"
-                target="_blank"
-                rel="noopener"
-                aria-label="WhatsApp"
-              >
-                <i class="fab fa-whatsapp"></i>
-              </a>
-              <a href="mailto:info@vaatcobd.com" aria-label="Email">
-                <i class="fas fa-envelope"></i>
-              </a>
-            </div>
           </div>
-          <div class="col-6 col-lg-3">
-            <h6>Quick Links</h6>
-            <ul class="site-footer-links">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="product-list.html">Products</a></li>
-              <li><a href="dealers.html">Dealers</a></li>
-              <li><a href="blog.html">Blog</a></li>
-              <li><a href="index.html#contact">Contact</a></li>
-            </ul>
+          <div class="col-lg-6 text-lg-end">
+            <p data-i18n="footer.copyright">
+              &copy; 2025 VAATCO Bangladesh Ltd. All rights reserved.
+            </p>
+            <p data-i18n="footer.love">
+              Made with ❤️ for sustainable aquaculture
+            </p>
           </div>
-          <div class="col-6 col-lg-4">
-            <h6>Direct Contact</h6>
-            <p class="mb-1"><i class="fas fa-phone me-2"></i>01335-114140</p>
-            <p class="mb-1"><i class="fas fa-envelope me-2"></i>info@vaatcobd.com</p>
-            <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Dhaka &amp; Mymensingh, Bangladesh</p>
-          </div>
-        </div>
-        <div class="site-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-          <p class="mb-0" data-i18n="footer.copyright">
-            &copy; 2026 VAATCO Bangladesh Ltd. All rights reserved.
-          </p>
-          <p class="mb-0" data-i18n="footer.love">
-            Made with care for sustainable aquaculture
-          </p>
         </div>
       </div>
     </footer>
